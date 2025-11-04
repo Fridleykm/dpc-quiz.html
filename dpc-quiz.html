@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Direct Primary Care Quiz</title>
+  <script>
+    function checkAnswers() {
+      const answers = [
+        "b",
+        "b",
+        "c",
+        "c",
+        "a"
+      ];
+      let score = 0;
+      for (let i = 1; i <= 5; i++) {
+        const radios = document.getElementsByName('q' + i);
+        for (const radio of radios) {
+          if (radio.checked && radio.value === answers[i-1]) {
+            score++;
+          }
+        }
+      }
+      document.getElementById('result').innerText = "You scored " + score + "/5.";
+    }
+  </script>
+</head>
+<body>
+  <h2>Direct Primary Care Quiz</h2>
+  <form id="quiz">
+    <div>
+      <p>1. What is Direct Primary Care (DPC)?</p>
+      <label><input type="radio" name="q1" value="a"> a) Pay per visit</label><br>
+      <label><input type="radio" name="q1" value="b"> b) Subscription-based, no insurance billing</label><br>
+      <label><input type="radio" name="q1" value="c"> c) Urgent care</label><br>
+      <label><input type="radio" name="q1" value="d"> d) Telemedicine</label>
+    </div>
+    <div>
+      <p>2. Which is typically NOT included in a DPC membership?</p>
+      <label><input type="radio" name="q2" value="a"> a) Unlimited office visits</label><br>
+      <label><input type="radio" name="q2" value="b"> b) Prescription drugs</label><br>
+      <label><input type="radio" name="q2" value="c"> c) Extended appointment times</label><br>
+      <label><input type="radio" name="q2" value="d"> d) Direct communication</label>
+    </div>
+    <div>
+      <p>3. In DPC, how do patients typically pay?</p>
+      <label><input type="radio" name="q3" value="a"> a) Insurance claims</label><br>
+      <label><input type="radio" name="q3" value="b"> b) Government programs</label><br>
+      <label><input type="radio" name="q3" value="c"> c) Membership fee to provider</label><br>
+      <label><input type="radio" name="q3" value="d"> d) Urgent care copays</label>
+    </div>
+    <div>
+      <p>4. Which is an advantage of DPC for patients?</p>
+      <label><input type="radio" name="q4" value="a"> a) Faster insurance processing</label><br>
+      <label><input type="radio" name="q4" value="b"> b) More paperwork</label><br>
+      <label><input type="radio" name="q4" value="c"> c) Improved access and personalized care</label><br>
+      <label><input type="radio" name="q4" value="d"> d) Higher out-of-pocket costs</label>
+    </div>
+    <div>
+      <p>5. How does DPC differ from traditional insurance-based care?</p>
+      <label><input type="radio" name="q5" value="a"> a) No insurance needed for visits</label><br>
+      <label><input type="radio" name="q5" value="b"> b) Paid by insurance companies</label><br>
+      <label><input type="radio" name="q5" value="c"> c) Emergency care only</label><br>
+      <label><input type="radio" name="q5" value="d"> d) More expensive</label>
+    </div>
+    <br>
+    <button type="button" onclick="checkAnswers()">Submit</button>
+  </form>
+  <p id="result"></p>
+</body>
+</html>
